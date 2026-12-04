@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ágora Abierta · Debate, oratoria y pensamiento crítico</title>
+<meta name="description" content="Ágora Abierta es un proyecto vecinal para practicar debate, oratoria y pensamiento crítico. Apúntate y participa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1f3a;
+  --paper:#fbfbf8;
+  --soft:#f0f1fa;
+  --blue:#3347e0;
+  --yellow:#ffc93c;
+  --coral:#ff6b81;
+  --muted:#5a5e7a;
+  --display:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  --body:"Figtree","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.65;font-size:1.05rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
+
+/* Cabecera */
+header{position:sticky;top:0;z-index:10;background:rgba(251,251,248,.92);backdrop-filter:blur(8px);border-bottom:1px solid #e6e7f0}
+nav{display:flex;align-items:center;justify-content:space-between;padding:.9rem 0;gap:1rem}
+.logo{font-family:var(--display);font-weight:800;font-size:1.25rem;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--coral);display:inline-block;box-shadow:10px 0 0 var(--yellow)}
+.logo span{margin-left:10px}
+nav ul{display:flex;gap:1.4rem;list-style:none;align-items:center}
+nav ul a{text-decoration:none;font-weight:500;font-size:.98rem}
+nav ul a:hover{color:var(--blue)}
+.btn{display:inline-block;font-family:var(--body);font-weight:600;font-size:1rem;text-decoration:none;border:none;cursor:pointer;background:var(--blue);color:#fff;padding:.8rem 1.5rem;border-radius:999px;transition:transform .15s,background .15s}
+.btn:hover{background:#2536c4;transform:translateY(-2px)}
+.btn.alt{background:var(--yellow);color:var(--ink)}
+.btn.alt:hover{background:#f5bb22}
+nav .btn{padding:.55rem 1.1rem;font-size:.95rem}
+
+/* Hero */
+.hero{padding:5rem 0 4.5rem;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.6rem);font-weight:800}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.hero p{margin:1.4rem 0 2rem;max-width:34rem;color:var(--muted);font-size:1.15rem}
+.hero .acts{display:flex;gap:.8rem;flex-wrap:wrap}
+.bubbles{position:relative;height:300px}
+.bubble{position:absolute;padding:1rem 1.3rem;border-radius:22px;font-family:var(--display);font-weight:700;font-size:1.05rem;line-height:1.25;max-width:210px}
+.bubble::after{content:"";position:absolute;bottom:-12px;width:22px;height:22px;background:inherit;clip-path:polygon(0 0,100% 0,0 100%)}
+.b1{background:var(--blue);color:#fff;top:0;left:0}
+.b1::after{left:28px}
+.b2{background:var(--yellow);top:105px;right:0}
+.b2::after{right:28px;transform:scaleX(-1)}
+.b3{background:var(--coral);color:#fff;bottom:0;left:35px}
+.b3::after{left:28px}
+
+/* Secciones */
+section{padding:4.5rem 0}
+.tint{background:var(--soft)}
+.title{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:.8rem}
+.lead{color:var(--muted);max-width:40rem;margin-bottom:2.5rem}
+
+/* Pilares */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pillar{padding:1.8rem;border-radius:18px;background:#fff;border-top:6px solid var(--c)}
+.pillar:nth-child(1){--c:var(--blue)}
+.pillar:nth-child(2){--c:var(--yellow)}
+.pillar:nth-child(3){--c:var(--coral)}
+.pillar h3{font-size:1.4rem;margin-bottom:.6rem}
+.pillar p{color:var(--muted);font-size:1rem}
+
+/* Eventos */
+.events{display:grid;gap:1rem}
+.event{display:grid;grid-template-columns:90px 1fr auto;gap:1.5rem;align-items:center;background:#fff;border:1px solid #e6e7f0;border-radius:18px;padding:1.2rem 1.5rem}
+.date{text-align:center;border-radius:14px;padding:.7rem .4rem;background:var(--c);color:var(--ink)}
+.event:nth-child(1) .date{--c:var(--yellow)}
+.event:nth-child(2) .date{--c:var(--coral);color:#fff}
+.event:nth-child(3) .date{--c:var(--blue);color:#fff}
+.date b{display:block;font-family:var(--display);font-size:2rem;line-height:1}
+.date span{font-size:.9rem;font-weight:600}
+.event h3{font-size:1.25rem;margin-bottom:.2rem}
+.event p{color:var(--muted);font-size:.98rem}
+.tag{font-size:.85rem;font-weight:600;padding:.3rem .8rem;border-radius:999px;background:var(--soft);white-space:nowrap}
+
+/* Próximamente */
+.soon{text-align:center;background:#fff;border:2px dashed #cfd1e3;border-radius:22px;padding:3rem 1.5rem}
+.soon-dots{display:flex;justify-content:center;gap:.5rem;margin-bottom:1rem}
+.soon-dots i{width:14px;height:14px;border-radius:50%}
+.soon-dots i:nth-child(1){background:var(--blue)}
+.soon-dots i:nth-child(2){background:var(--yellow)}
+.soon-dots i:nth-child(3){background:var(--coral)}
+.soon h3{font-size:2rem;margin-bottom:.5rem}
+.soon p{color:var(--muted);max-width:30rem;margin:0 auto 1.5rem}
+
+/* Formulario */
+.formbox{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:start}
+.formbox ul{list-style:none;margin-top:1.5rem;display:grid;gap:.7rem;color:var(--muted)}
+.formbox li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:.7rem}
+form{background:#fff;border:1px solid #e6e7f0;border-radius:22px;padding:2rem;display:grid;gap:1.1rem}
+label{display:grid;gap:.35rem;font-weight:600;font-size:.95rem}
+input,select,textarea{font:inherit;font-weight:400;padding:.75rem .9rem;border:1.5px solid #cfd1e3;border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(51,71,224,.2)}
+textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.note{font-size:.85rem;color:var(--muted)}
+#ok{display:none;background:#e8f7ee;border:1px solid #9bd6b1;color:#1d5b36;padding:.9rem 1rem;border-radius:12px;font-weight:500}
+
+footer{background:var(--ink);color:#d9dbee;padding:2.5rem 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
+
+@media (max-width:820px){
+  .hero .wrap,.formbox{grid-template-columns:1fr}
+  .bubbles{height:270px;max-width:340px}
+  .pillars{grid-template-columns:1fr}
+  .event{grid-template-columns:76px 1fr}
+  .event .tag{grid-column:2;justify-self:start}
+  nav ul li:not(:last-child){display:none}
+  .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="logo" href="#inicio"><i></i><span>Ágora Abierta</span></a>
+      <ul>
+        <li><a href="#proyecto">El proyecto</a></li>
+        <li><a href="#eventos">Próximos eventos</a></li>
+        <li><a class="btn" href="#apuntate">Apúntate</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div>
+        <h1>La plaza donde el barrio <em>habla</em> y se escucha.</h1>
+        <p>Ágora Abierta es un proyecto vecinal para aprender a debatir, hablar en público y pensar con criterio. Sin exámenes ni experiencia previa: solo ganas de participar.</p>
+        <div class="acts">
+          <a class="btn" href="#apuntate">Quiero participar</a>
+          <a class="btn alt" href="#eventos">Ver próximos eventos</a>
+        </div>
+      </div>
+      <div class="bubbles" aria-hidden="true">
+        <div class="bubble b1">¿Y tú qué opinas?</div>
+        <div class="bubble b2">Argumenta, no grites.</div>
+        <div class="bubble b3">Cambiar de opinión también es ganar.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="proyecto">
+    <div class="wrap">
+      <h2 class="title">Qué es Ágora Abierta</h2>
+      <p class="lead">Somos un proyecto de vecinos y vecinas que se reúnen para practicar el diálogo. Creemos que hablar bien y pensar con rigor mejora la convivencia, y que se aprende mejor en grupo y en el barrio.</p>
+      <div class="pillars">
+        <article class="pillar">
+          <h3>Debate</h3>
+          <p>Cada semana, un tema y dos posturas. Aprendemos a defender ideas con respeto y a escuchar de verdad al otro lado.</p>
+        </article>
+        <article class="pillar">
+          <h3>Oratoria</h3>
+          <p>Perdemos el miedo a hablar en público con ejercicios cortos, feedback amable y mucha práctica.</p>
+        </article>
+        <article class="pillar">
+          <h3>Pensamiento crítico</h3>
+          <p>Analizamos argumentos, detectamos falacias y aprendemos a distinguir un dato de una opinión.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="eventos">
+    <div class="wrap">
+      <h2 class="title">Próximos eventos</h2>
+      <p class="lead">Todos nuestros encuentros serán abiertos. Ven a mirar, a hablar o a ambas cosas.</p>
+      <div class="soon">
+        <div class="soon-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>Próximamente</h3>
+        <p>Estamos preparando los primeros encuentros. Apúntate y te avisamos en cuanto haya fecha.</p>
+        <a class="btn" href="#apuntate">Avísame</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="apuntate">
+    <div class="wrap formbox">
+      <div>
+        <h2 class="title">Apúntate</h2>
+        <p class="lead" style="margin-bottom:0">Déjanos tus datos y te contamos cuándo es la próxima reunión. Puedes venir a debatir, colaborar con la organización o simplemente curiosear.</p>
+        <ul>
+          <li>Abierto a todas las edades</li>
+          <li>No hace falta experiencia</li>
+          <li>Gratis y sin compromiso</li>
+        </ul>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="row">
+          <label>Nombre
+            <input type="text" name="nombre" autocomplete="name" required>
+          </label>
+          <label>Correo electrónico
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+        </div>
+        <div class="row">
+          <label>Teléfono (opcional)
+            <input type="tel" name="telefono" autocomplete="tel">
+          </label>
+          <label>Quiero…
+            <select name="interes">
+              <option>Debatir</option>
+              <option>Practicar oratoria</option>
+              <option>Colaborar con la organización</option>
+              <option>Proponer un tema</option>
+              <option>Otra cosa</option>
+            </select>
+          </label>
+        </div>
+        <label>Cuéntanos algo más (opcional)
+          <textarea name="mensaje"></textarea>
+        </label>
+        <p class="note">Usaremos tus datos solo para contactarte sobre Ágora Abierta.</p>
+        <button class="btn" type="submit">Enviar mi inscripción</button>
+        <p id="ok" role="status">¡Gracias! Se abrirá tu correo para enviar la inscripción. Nos vemos en el ágora.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Ágora Abierta</b><br>Proyecto vecinal de debate, oratoria y pensamiento crítico.</div>
+    <div>contacto@tudominio.es</div>
+  </div>
+</footer>
+
+<script>
+  // Cambia este correo por el de tu proyecto.
+  var CORREO = "contacto@tudominio.es";
+
+  document.getElementById("form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target;
+    if (!f.nombre.value.trim() || !f.email.checkValidity() || !f.email.value) {
+      f.reportValidity();
+      return;
+    }
+    var cuerpo =
+      "Nombre: " + f.nombre.value +
+      "\nCorreo: " + f.email.value +
+      "\nTeléfono: " + (f.telefono.value || "-") +
+      "\nQuiero: " + f.interes.value +
+      "\nMensaje: " + (f.mensaje.value || "-");
+    document.getElementById("ok").style.display = "block";
+    window.location.href = "mailto:" + CORREO +
+      "?subject=" + encodeURIComponent("Inscripción Ágora Abierta") +
+      "&body=" + encodeURIComponent(cuerpo);
+  });
+</script>
+</body>
+</html>
