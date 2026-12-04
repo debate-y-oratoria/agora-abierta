@@ -204,10 +204,22 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
   document.querySelectorAll('a[href^="#"]').forEach(function (enlace) {
     enlace.addEventListener("click", function (e) {
       var destino = document.querySelector(this.getAttribute("href"));
-      if (destino) {
-        e.preventDefault();
-        destino.scrollIntoView({ behavior: "smooth" });
+      if (!destino) return;
+      e.preventDefault();
+      var inicio = window.pageYOffset;
+      var fin = destino.getBoundingClientRect().top + inicio - 70;
+      var distancia = fin - inicio;
+      var duracion = 450;
+      var t0 = null;
+
+      function animar(t) {
+        if (!t0) t0 = t;
+        var p = Math.min((t - t0) / duracion, 1);
+        var ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        window.scrollTo(0, inicio + distancia * ease);
+        if (p < 1) requestAnimationFrame(animar);
       }
+      requestAnimationFrame(animar);
     });
   });
 </script>
