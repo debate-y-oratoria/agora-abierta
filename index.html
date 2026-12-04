@@ -179,21 +179,25 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
           <li>Participación libre, gratuita y sin compromiso</li>
         </ul>
       </div>
-      <form id="form" novalidate>
+
+      <form id="form" action="https://formsubmit.co/agorabiertamostoles@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nueva inscripción - Ágora Abierta">
+        <input type="hidden" name="_captcha" value="false">
+        
         <div class="row">
           <label>Nombre completo
-            <input type="text" name="nombre" placeholder="Ej. Elena Navarro" autocomplete="name" required>
+            <input type="text" name="Nombre" placeholder="Ej. Elena Navarro" autocomplete="name" required>
           </label>
           <label>Correo electrónico
-            <input type="email" name="email" placeholder="ej. elena@correo.com" autocomplete="email" required>
+            <input type="email" name="Correo" placeholder="ej. elena@correo.com" autocomplete="email" required>
           </label>
         </div>
         <div class="row">
           <label>Teléfono (opcional)
-            <input type="tel" name="telefono" placeholder="Ej. 600 123 456" autocomplete="tel">
+            <input type="tel" name="Teléfono" placeholder="Ej. 600 123 456" autocomplete="tel">
           </label>
           <label>Modalidad de participación
-            <select name="interes">
+            <select name="Modalidad">
               <option>Participar en los debates</option>
               <option>Practicar oratoria</option>
               <option>Asistir como oyente</option>
@@ -204,11 +208,13 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
         </div>
         <p class="note">Tus datos se utilizarán exclusivamente para enviarte información sobre las convocatorias de Ágora Abierta.</p>
         <button class="btn" type="submit">Solicitar inscripción</button>
-        <p id="ok" role="status">Gracias por tu interés. Se abrirá tu gestor de correo para completar el envío de la solicitud.</p>
+        <p id="ok" role="status">¡Solicitud enviada! Hemos recibido tus datos correctamente. Nos pondremos en contacto contigo pronto.</p>
       </form>
     </div>
   </section>
 </main>
+
+
 
 <footer>
   <div class="wrap">
@@ -218,24 +224,34 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
 </footer>
 
 <script>
-  var CORREO = "agorabiertamostoles@gmail.com";
-
   document.getElementById("form").addEventListener("submit", function (e) {
     e.preventDefault();
     var f = e.target;
-    if (!f.nombre.value.trim() || !f.email.checkValidity() || !f.email.value) {
+    if (!f.checkValidity()) {
       f.reportValidity();
       return;
     }
-    var cuerpo =
-      "Nombre completo: " + f.nombre.value +
-      "\nCorreo electrónico: " + f.email.value +
-      "\nTeléfono: " + (f.telefono.value || "-") +
-      "\nModalidad de participación: " + f.interes.value;
-    document.getElementById("ok").style.display = "block";
-    window.location.href = "mailto:" + CORREO +
-      "?subject=" + encodeURIComponent("Inscripción Ágora Abierta") +
-      "&body=" + encodeURIComponent(cuerpo);
+    var btn = f.querySelector("button[type='submit']");
+    btn.disabled = true;
+    btn.textContent = "Enviando...";
+
+    fetch(f.action, {
+      method: "POST",
+      body: new FormData(f),
+      headers: { "Accept": "application/json" }
+    }).then(function (res) {
+      if (res.ok) {
+        document.getElementById("ok").style.display = "block";
+        f.reset();
+      } else {
+        alert("Hubo un problema al enviar la solicitud. Inténtalo de nuevo.");
+      }
+    }).catch(function () {
+      alert("Error de conexión. Revisa tu internet e inténtalo de nuevo.");
+    }).finally(function () {
+      btn.disabled = false;
+      btn.textContent = "Solicitar inscripción";
+    });
   });
 </script>
 </body>
