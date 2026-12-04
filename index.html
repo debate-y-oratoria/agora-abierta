@@ -89,6 +89,117 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
   nav ul li:not(:last-child){display:none}
   .row{grid-template-columns:1fr}
 }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Principal">
+      <a class="logo" href="#inicio">Ágora Abierta</a>
+      <ul>
+        <li><a href="#eventos">Próximos eventos</a></li>
+        <li><a class="btn" href="#apuntate">Inscribirme</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <h1>Una sociedad con criterio y <em>pensamiento crítico</em>.</h1>
+      <p>Ágora Abierta es la primera red ciudadana, gratuita e intergeneracional de oratoria y pensamiento crítico. Unimos generaciones para transformar las ideas en diálogo de altura.</p>
+      <div class="acts">
+        <a class="btn" href="#apuntate">Quiero participar</a>
+        <a class="btn alt" href="#eventos">Ver próximos eventos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="eventos">
+    <div class="wrap">
+      <h2 class="title">Próximos eventos</h2>
+      <p class="lead">Todos nuestros encuentros serán abiertos y gratuitos. Ven a escuchar, a debatir o a ambas cosas.</p>
+      
+      <div class="event-status">
+        <div class="status-grid">
+          <div class="status-item">
+            <span class="status-label">Fecha y hora</span>
+            <strong>Por determinar</strong>
+            <p>Estamos cerrando el calendario de las primeras sesiones.</p>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Lugar</span>
+            <strong>Por determinar</strong>
+            <p>Buscamos espacios accesibles y abiertos a la ciudadanía.</p>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Convocatorias</span>
+            <strong>Por determinar</strong>
+            <p>Pronto publicaremos los temas y el formato de participación.</p>
+          </div>
+        </div>
+        <div class="status-footer">
+          <p>¿Quieres enterarte antes que nadie cuando abramos fecha?</p>
+          <a class="btn" href="#apuntate">Avísame cuando haya fecha</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apuntate">
+    <div class="wrap formbox">
+      <div>
+        <h2 class="title">Forma parte de la red</h2>
+        <p class="lead" style="margin-bottom:0">Déjanos tus datos de contacto para recibir las convocatorias de los próximos encuentros. Puedes sumarte como participante activo, colaborar en la organización o asistir como oyente.</p>
+        <ul>
+          <li>Encuentros intergeneracionales abiertos a todas las edades</li>
+          <li>Sin requisitos ni experiencia previa en oratoria</li>
+          <li>Participación libre, gratuita y sin compromiso</li>
+        </ul>
+      </div>
+
+      <form id="form" action="https://formsubmit.co/agorabiertamostoles@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nueva inscripción - Ágora Abierta">
+        <input type="hidden" name="_captcha" value="false">
+        
+        <div class="row">
+          <label>Nombre completo
+            <input type="text" name="Nombre" placeholder="Ej. Elena Navarro" autocomplete="name" required>
+          </label>
+          <label>Correo electrónico
+            <input type="email" name="Correo" placeholder="ej. elena@correo.com" autocomplete="email" required>
+          </label>
+        </div>
+        <div class="row">
+          <label>Teléfono (opcional)
+            <input type="tel" name="Teléfono" placeholder="Ej. 600 123 456" autocomplete="tel">
+          </label>
+          <label>Modalidad de participación
+            <select name="Modalidad">
+              <option>Participar en los debates</option>
+              <option>Practicar oratoria</option>
+              <option>Asistir como oyente</option>
+              <option>Colaborar en la organización</option>
+              <option>Proponer una temática</option>
+            </select>
+          </label>
+        </div>
+        <p class="note">Tus datos se utilizarán exclusivamente para enviarte información sobre las convocatorias de Ágora Abierta.</p>
+        <button class="btn" type="submit">Solicitar inscripción</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Ágora Abierta</b><br>Red ciudadana e intergeneracional de oratoria y pensamiento crítico.</div>
+    <div><a href="mailto:agorabiertamostoles@gmail.com" style="text-decoration:none">agorabiertamostoles@gmail.com</a></div>
+  </div>
+</footer>
+
 <script>
   document.querySelectorAll('a[href^="#"]').forEach(function (enlace) {
     enlace.addEventListener("click", function (e) {
