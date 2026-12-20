@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ágora Abierta Móstoles · Red de oratoria y pensamiento crítico</title>
 <meta name="description" content="Ágora Abierta Móstoles es la primera red ciudadana, gratuita e intergeneracional de oratoria, debate y pensamiento crítico en Móstoles. Únete y participa.">
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#26293d; 
@@ -195,7 +195,7 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
   </section>
 </main>
 
-<<footer>
+ <footer>
   <div class="wrap">
     <div><b>Ágora Abierta Móstoles</b><br>Red ciudadana e intergeneracional de oratoria y pensamiento crítico.</div>
     <div style="display:flex; gap:16px; flex-wrap:wrap;">
@@ -232,12 +232,33 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
   </div>
 </div>
 
-  
 <script>
-  if (window.location.search.indexOf("enviado=1") !== -1) {
-    document.getElementById("ok").style.display = "block";
+const form = document.getElementById('form');
+const ok = document.getElementById('ok');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = form.querySelector('button[type=submit]');
+  btn.disabled = true;
+  btn.textContent = 'Enviando…';
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/agorabiertamostoles@gmail.com', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    });
+    if (!r.ok) throw new Error();
+    form.reset();
+    ok.style.display = 'block';
+    btn.textContent = 'Solicitud enviada';
+  } catch (err) {
+    alert('No se pudo enviar. Inténtalo de nuevo o escríbenos por correo.');
+    btn.disabled = false;
+    btn.textContent = 'Solicitar inscripción';
   }
+});
 </script>
+  
 </body>
 </html>
 
