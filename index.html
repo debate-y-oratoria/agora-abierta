@@ -148,7 +148,7 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
     </div>
   </section>
 
-  <section id="apuntate">
+<section id="apuntate">
     <div class="wrap formbox">
       <div>
         <h2 class="title">Forma parte de la red</h2>
@@ -160,7 +160,7 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
         </ul>
       </div>
 
-      <form id="form" action="https://formsubmit.co/agorabiertamostoles@gmail.com" method="POST">
+      <form id="form" action="https://formsubmit.co" method="POST">
         <input type="hidden" name="_subject" value="Nueva inscripción - Ágora Abierta">
         <input type="hidden" name="_captcha" value="false">
         
@@ -186,8 +186,9 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
             </select>
           </label>
         </div>
-        <p class="note">Tus datos se utilizarán exclusivamente para enviarte información sobre las convocatorias de Ágora Abierta.</p>
+        <p class="note">Tus datos se utilizarán exclusivamente para enviarte información sobre las convocatorias de Ágora Abierta. Al participar aceptas nuestro <a href="#normas" onclick="document.getElementById('modal-normas').style.display='flex'; return false;" style="text-decoration:underline; font-weight:600;">Código de convivencia y espacio seguro</a>.</p>
         <button class="btn" type="submit">Solicitar inscripción</button>
+        <p id="ok" role="status" style="display:none;">¡Solicitud enviada! Hemos recibido tus datos correctamente. Nos pondremos en contacto contigo pronto.</p>
       </form>
     </div>
   </section>
