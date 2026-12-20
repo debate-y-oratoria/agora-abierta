@@ -160,7 +160,7 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
         </ul>
       </div>
 
-      <form id="form" action="https://formsubmit.co" method="POST">
+      <form id="form" action="https://formsubmit.co/agorabiertamostoles@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="Nueva inscripción - Ágora Abierta">
         <input type="hidden" name="_captcha" value="false">
         
@@ -216,25 +216,30 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
     btn.disabled = true;
     btn.textContent = "Enviando...";
 
-    fetch(f.action, {
+    fetch("https://formsubmit.co", {
       method: "POST",
       body: new FormData(f),
       headers: { "Accept": "application/json" }
     }).then(function (res) {
-      if (res.ok) {
-        document.getElementById("ok").style.display = "block";
-        f.reset();
-      } else {
-        alert("Hubo un problema al enviar la solicitud. Inténtalo de nuevo.");
-      }
+      return res.json().then(function (data) {
+        if (res.ok && data.success !== "false") {
+          document.getElementById("ok").style.display = "block";
+          f.reset();
+          btn.textContent = "¡Enviado!";
+        } else {
+          btn.disabled = false;
+          btn.textContent = "Solicitar inscripción";
+          alert("No se pudo enviar: " + (data.message || "Inténtalo de nuevo."));
+        }
+      });
     }).catch(function () {
-      alert("Error de conexión. Revisa tu internet e inténtalo de nuevo.");
-    }).finally(function () {
       btn.disabled = false;
       btn.textContent = "Solicitar inscripción";
+      alert("Error de conexión. Revisa tu internet e inténtalo de nuevo.");
     });
   });
 </script>
+
 </body>
 </html>
 
