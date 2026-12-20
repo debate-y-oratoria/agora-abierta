@@ -160,9 +160,10 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
         </ul>
       </div>
 
-      <form id="form" action="https://formsubmit.co/ajax/agorabiertamostoles@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Nueva inscripción - Ágora Abierta">
-        <input type="hidden" name="_captcha" value="false">
+<form id="form" action="https://formsubmit.co/agorabiertamostoles@gmail.com" method="POST">
+  <input type="hidden" name="_subject" value="Nueva inscripción - Ágora Abierta">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_next" value="https://debate-y-oratoria.github.io/agora-abierta/?enviado=1#apuntate">
         
         <div class="row">
           <label>Nombre completo
@@ -205,40 +206,11 @@ footer b{font-family:var(--display);color:#fff;font-size:1.1rem}
 </footer>
 
 <script>
-  document.getElementById("form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var f = e.target;
-    if (!f.checkValidity()) {
-      f.reportValidity();
-      return;
-    }
-    var btn = f.querySelector("button[type='submit']");
-    btn.disabled = true;
-    btn.textContent = "Enviando...";
-
-    fetch("https://formsubmit.co", {
-      method: "POST",
-      body: new FormData(f),
-      headers: { "Accept": "application/json" }
-    }).then(function (res) {
-      return res.json().then(function (data) {
-        if (res.ok && data.success !== "false") {
-          document.getElementById("ok").style.display = "block";
-          f.reset();
-          btn.textContent = "¡Enviado!";
-        } else {
-          btn.disabled = false;
-          btn.textContent = "Solicitar inscripción";
-          alert("No se pudo enviar: " + (data.message || "Inténtalo de nuevo."));
-        }
-      });
-    }).catch(function () {
-      btn.disabled = false;
-      btn.textContent = "Solicitar inscripción";
-      alert("Error de conexión. Revisa tu internet e inténtalo de nuevo.");
-    });
-  });
+  if (window.location.search.indexOf("enviado=1") !== -1) {
+    document.getElementById("ok").style.display = "block";
+  }
 </script>
+
 
 </body>
 </html>
