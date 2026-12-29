@@ -167,37 +167,80 @@ footer b{font-family:var(--display);font-weight:600;color:var(--paper);font-size
         </ul>
       </div>
 
-<form id="form" action="https://formsubmit.co/agorabiertamostoles@gmail.com" method="POST">
-  <input type="hidden" name="_subject" value="Nueva inscripción - Ágora Abierta">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="https://debate-y-oratoria.github.io/agora-abierta/?enviado=1#apuntate">
+<form id="form" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="28ae00fc-c28d-4382-a8d7-1f005380897d">
+  <input type="hidden" name="subject" value="Nueva inscripción - Ágora Abierta">
+  <input type="hidden" name="from_name" value="Web Ágora Abierta Móstoles">
+  <input type="checkbox" name="botcheck" style="display: none;">
         
-        <div class="row">
-          <label>Nombre completo
-            <input type="text" name="Nombre" placeholder="Ej. Elena Navarro" autocomplete="name" required>
-          </label>
-          <label>Correo electrónico
-            <input type="email" name="Correo" placeholder="ej. elena@correo.com" autocomplete="email" required>
-          </label>
-        </div>
-        <div class="row">
-          <label>Teléfono (opcional)
-            <input type="tel" name="Teléfono" placeholder="Ej. 600 123 456" autocomplete="tel">
-          </label>
-          <label>Modalidad de participación
-            <select name="Modalidad">
-              <option>Participar en los debates</option>
-              <option>Practicar oratoria</option>
-              <option>Asistir como oyente</option>
-              <option>Colaborar en la organización</option>
-              <option>Proponer una temática</option>
-            </select>
-          </label>
-        </div>
-        <p class="note">Tus datos se utilizarán exclusivamente para enviarte información sobre las convocatorias de Ágora Abierta. Al participar aceptas nuestro <a href="#normas" onclick="document.getElementById('modal-normas').style.display='flex'; return false;" style="text-decoration:underline; font-weight:600;">Código de convivencia y espacio seguro</a>.</p>
-        <button class="btn" type="submit">Solicitar inscripción</button>
-        <p id="ok" role="status" style="display:none;">¡Solicitud enviada! Hemos recibido tus datos correctamente. Nos pondremos en contacto contigo pronto.</p>
-      </form>
+  <div class="row">
+    <label>Nombre completo
+      <input type="text" name="Nombre" placeholder="Ej. Elena Navarro" autocomplete="name" required>
+    </label>
+    <label>Correo electrónico
+      <input type="email" name="Correo" placeholder="ej. elena@correo.com" autocomplete="email" required>
+    </label>
+  </div>
+  <div class="row">
+    <label>Teléfono (opcional)
+      <input type="tel" name="Teléfono" placeholder="Ej. 600 123 456" autocomplete="tel">
+    </label>
+    <label>Modalidad de participación
+      <select name="Modalidad">
+        <option>Participar en los debates</option>
+        <option>Practicar oratoria</option>
+        <option>Asistir como oyente</option>
+        <option>Colaborar en la organización</option>
+        <option>Proponer una temática</option>
+      </select>
+    </label>
+  </div>
+  <p class="note">Tus datos se utilizarán exclusivamente para enviarte información sobre las convocatorias de Ágora Abierta. Al participar aceptas nuestro <a href="#normas" onclick="document.getElementById('modal-normas').style.display='flex'; return false;" style="text-decoration:underline; font-weight:600;">Código de convivencia y espacio seguro</a>.</p>
+  <button class="btn" id="btn-enviar" type="submit">Solicitar inscripción</button>
+  <p id="ok" role="status" style="display:none;">¡Solicitud enviada! Hemos recibido tus datos correctamente. Nos pondremos en contacto contigo pronto.</p>
+</form>
+
+<script>
+  const form = document.getElementById('form');
+  const okMsg = document.getElementById('ok');
+  const btnEnviar = document.getElementById('btn-enviar');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const textoOriginal = btnEnviar.textContent;
+    btnEnviar.textContent = 'Enviando...';
+    btnEnviar.disabled = true;
+
+    const formData = new FormData(form);
+    const object = Object.fromEntries(formData);
+    const json = JSON.stringify(object);
+
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: json
+    })
+    .then(async (response) => {
+      if (response.status == 200) {
+        form.reset();
+        okMsg.style.display = 'block';
+      } else {
+        alert('Hubo un problema al enviar. Por favor, inténtalo de nuevo.');
+      }
+    })
+    .catch(() => {
+      alert('Error de conexión. Comprueba tu internet e inténtalo de nuevo.');
+    })
+    .finally(() => {
+      btnEnviar.textContent = textoOriginal;
+      btnEnviar.disabled = false;
+    });
+  });
+</script>
+      
     </div>
   </section>
 </main>
